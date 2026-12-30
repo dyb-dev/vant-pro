@@ -45,12 +45,12 @@ const configFn: UserConfigFn<DefaultTheme.Config> = ({ mode }) => {
 
     const {
         VITE_BASE_PATH,
+        VITE_ASSETS_ORIGIN,
         VITE_MARKDOWN_SOURCE_DIR,
         VITE_OUT_DIR,
         VITE_OUT_ASSETS_DIR,
         VITE_PROTOCOL,
         VITE_PORT,
-        VITE_PROXY_DOMAIN,
         VITE_PUBLIC_ASSETS_DIR,
         VITE_PWA
     } = _env
@@ -65,7 +65,7 @@ const configFn: UserConfigFn<DefaultTheme.Config> = ({ mode }) => {
     const _logoPath = `/image/logo.png${_query}`
 
     /** 图标路径前缀 */
-    const _faviconPathPrefix = isDevMode ? "" : VITE_BASE_PATH
+    const _faviconPathPrefix = isDevMode ? "" : VITE_ASSETS_ORIGIN || VITE_BASE_PATH
 
     /** favicon路径 需要加版本号保证PWA模式下正常离线缓存 */
     const _faviconPath = `${_faviconPathPrefix}/image/favicon.ico${_query}`
@@ -82,7 +82,7 @@ const configFn: UserConfigFn<DefaultTheme.Config> = ({ mode }) => {
         // 网站描述
         description: "Vant-Pro组件库文档",
         // 网站基础路径
-        base: isDevMode ? "/" : VITE_BASE_PATH || "/",
+        base: isDevMode ? "/" : VITE_ASSETS_ORIGIN || VITE_BASE_PATH || "/",
         // markdown 源文件目录
         srcDir: resolve(projectRootDir, `./src/${VITE_MARKDOWN_SOURCE_DIR}`),
         // 打包输出目录 默认: ./.vitepress/dist
@@ -325,18 +325,7 @@ const configFn: UserConfigFn<DefaultTheme.Config> = ({ mode }) => {
                 // 若端口已被占用，尝试下一个可用端口
                 strictPort: false,
                 // 浏览器打开地址，默认：http://localhost:8080/
-                open: _browserOpenUrl,
-                // 请求代理配置
-                proxy: {
-                    "/posts": {
-                        // 代理目标服务器
-                        target: VITE_PROXY_DOMAIN,
-                        // 解决跨域
-                        changeOrigin: true
-                        // 根据当前请求路径，添加一个重写规则
-                        // rewrite: (path) => path.replace(/^\/api/, ""),
-                    }
-                }
+                open: _browserOpenUrl
             },
 
             esbuild: {

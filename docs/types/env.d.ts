@@ -27,8 +27,6 @@ interface ImportMetaEnv {
     readonly VITE_MARKDOWN_SOURCE_DIR: string
     /** 是否启用PWA 默认:false */
     readonly VITE_PWA: string
-    /** 本地服务器代理目标域 默认:http://xxx.com/ */
-    readonly VITE_PROXY_DOMAIN: string
 
     // #endregion
 
@@ -40,6 +38,8 @@ interface ImportMetaEnv {
     readonly VITE_OUT_ASSETS_DIR: string
     /** 网站基础路径 默认:空 */
     readonly VITE_BASE_PATH: string
+    /** 静态资源访问源 默认:空 示例: https://cdn.example.com */
+    readonly VITE_ASSETS_ORIGIN: string
 
     // #endregion
 }
